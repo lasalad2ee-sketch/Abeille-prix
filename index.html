@@ -6,106 +6,117 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="apple-touch-icon" href="logo.png.PNG">
-<title>Tarifs Pro</title>
+<title>Abeille Tarifs</title>
 <style>
 *{box-sizing:border-box;font-family:-apple-system,sans-serif}
-body{margin:0;background:#000;color:#fff;padding-bottom:165px}
-header{background:#1C1C1E;padding:15px 16px;position:sticky;top:0;z-index:10;border-bottom:1px solid #2C2C2E}
+body{margin:0;background:#000;color:#fff;padding-bottom:175px}
+header{background:#1C1C1E;padding:12px 14px;position:sticky;top:0;z-index:10;border-bottom:1px solid #2C2C2E}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-h1{margin:0;font-size:20px}
-.badge{background:#0A84FF25;color:#0A84FF;font-weight:700;padding:4px 10px;border-radius:12px;font-size:14px}
-.slider{display:flex;align-items:center;gap:10px;font-size:13px;color:#8E8E93}
+h1{margin:0;font-size:18px}
+.badge{background:#0A84FF25;color:#0A84FF;font-weight:700;padding:3px 9px;border-radius:10px;font-size:13px}
+.slider{display:flex;align-items:center;gap:8px;font-size:12px;color:#8E8E93;margin-bottom:8px}
 input[type=range]{flex:1;accent-color:#0A84FF}
-.list{padding:16px}
-.card{background:#1C1C1E;border:1px solid #2C2C2E;border-radius:12px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.name{font-weight:600;font-size:15px;margin-bottom:4px}
-.base{font-size:12px;color:#8E8E93}
-.price{font-size:18px;font-weight:700;color:#0A84FF;text-align:right}
-.btn{background:#2C2C2E;color:#0A84FF;border:none;border-radius:8px;padding:6px 12px;font-weight:600;margin-top:4px}
-.cart{position:fixed;bottom:78px;left:12px;right:12px;background:#2C2C2E;color:#fff;border:1px solid #3A3A3C;border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:10;box-shadow:0 4px 12px rgba(0,0,0,.5)}
-.total{font-size:20px;font-weight:700;color:#30D158}
-.reset{background:#3A3A3C;color:#FF453A;border:none;border-radius:8px;padding:8px 12px;font-weight:600}
-.tabs{position:fixed;bottom:0;left:0;right:0;height:68px;background:#1C1C1E;border-top:1px solid #2C2C2E;display:flex;padding-bottom:10px;z-index:10}
-.tab{background:none;border:none;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8E8E93;font-size:11px;gap:3px}
+.pills{display:flex;gap:6px;margin-bottom:8px;overflow-x:auto}
+.pill{background:#2C2C2E;color:#AEAEB2;border:none;border-radius:8px;padding:5px 9px;font-size:11px;font-weight:600;white-space:nowrap}
+.pill.on{background:#0A84FF;color:#fff}
+.search{width:100%;background:#2C2C2E;border:none;border-radius:9px;padding:8px 12px;color:#fff;font-size:14px;outline:none}
+.list{padding:12px}
+.cat-h{font-size:12px;text-transform:uppercase;color:#0A84FF;font-weight:700;margin:14px 0 6px 2px}
+.card{background:#1C1C1E;border:1px solid #2C2C2E;border-radius:11px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.name{font-weight:600;font-size:14px;margin-bottom:3px}
+.base{font-size:11px;color:#8E8E93}
+.price{font-size:17px;font-weight:700;color:#0A84FF;text-align:right}
+.btn{background:#2C2C2E;color:#0A84FF;border:none;border-radius:8px;padding:6px 11px;font-weight:600;font-size:13px;margin-top:4px}
+.calc-box{background:#1C1C1E;border:1px solid #0A84FF50;border-radius:12px;padding:12px;margin-bottom:12px}
+.calc-row{display:flex;gap:8px;margin-top:8px}
+.calc-in{width:100%;background:#2C2C2E;border:none;border-radius:8px;padding:8px;color:#fff;font-size:14px}
+.cart{position:fixed;bottom:74px;left:10px;right:10px;background:#2C2C2E;color:#fff;border:1px solid #3A3A3C;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;z-index:10;box-shadow:0 4px 12px rgba(0,0,0,.6)}
+.total{font-size:19px;font-weight:700;color:#30D158}
+.reset{background:#3A3A3C;color:#FF453A;border:none;border-radius:8px;padding:7px 11px;font-weight:600;font-size:12px}
+.tabs{position:fixed;bottom:0;left:0;right:0;height:66px;background:#1C1C1E;border-top:1px solid #2C2C2E;display:flex;padding-bottom:8px;z-index:10}
+.tab{background:none;border:none;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8E8E93;font-size:10px;gap:2px;padding:0}
 .tab.active{color:#0A84FF;font-weight:700}
 .modal{display:none;position:fixed;inset:0;background:#000;z-index:50;flex-direction:column}
 .modal-head{background:#1C1C1E;padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2C2C2E}
-.modal-body{flex:1;overflow-y:auto;padding:16px}
+.modal-body{flex:1;overflow-y:auto;padding:14px}
 .modal-foot{background:#1C1C1E;padding:16px;border-top:1px solid #2C2C2E;display:flex;justify-content:space-between;align-items:center}
-.del{background:#FF453A20;color:#FF453A;border:none;border-radius:8px;padding:8px 12px;font-size:16px}
+.del{background:#FF453A20;color:#FF453A;border:none;border-radius:8px;padding:7px 11px;font-size:15px}
+.qty-btn{background:#2C2C2E;color:#fff;border:none;border-radius:7px;width:30px;height:30px;font-size:16px;font-weight:700}
 </style>
 </head>
 <body>
 <header>
-<div class="top"><h1 id="title">🔑 Serrurerie</h1><span class="badge" id="m-txt">+15 %</span></div>
+<div class="top"><h1 id="title">🔑 Serrurerie</h1><span class="badge" id="m-txt">Marge +15 %</span></div>
 <div class="slider"><span>Marge :</span><input type="range" id="m-in" min="0" max="200" step="5" value="15"><span>+200%</span></div>
+<div class="pills">
+<button class="pill on" id="tva-0" onclick="setTva(1,0)">HT</button>
+<button class="pill" id="tva-10" onclick="setTva(1.1,10)">TTC 10%</button>
+<button class="pill" id="tva-20" onclick="setTva(1.2,20)">TTC 20%</button>
+<span style="color:#3A3A3C">|</span>
+<button class="pill on" id="hr-1" onclick="setHr(1,1)">Journée</button>
+<button class="pill" id="hr-15" onclick="setHr(1.5,15)">Soir/Sam</button>
+<button class="pill" id="hr-2" onclick="setHr(2,2)">Nuit/Dim</button>
+</div>
+<input class="search" id="q" placeholder="🔍 Rechercher (ex: 30/40, Somfy, 4mm, A2P...)" oninput="show()">
 </header>
 <div class="list" id="list"></div>
 <div class="cart" onclick="openCart()">
-<div><div style="font-size:12px;color:#AEAEB2" id="cnt">0 prestation (voir détail ▸)</div><div class="total" id="tot">0 €</div></div>
+<div><div style="font-size:11px;color:#AEAEB2" id="cnt">0 prestation (voir détail ▸)</div><div class="total" id="tot">0 €</div></div>
 <button class="reset" onclick="event.stopPropagation();cart=[];upd()">Effacer</button>
 </div>
 <nav class="tabs">
-<button class="tab active" onclick="go('serrurerie',this)"><span style="font-size:20px">🔑</span>Serrurerie</button>
-<button class="tab" onclick="go('volet',this)"><span style="font-size:20px">🪟</span>Volet Roulant</button>
-<button class="tab" onclick="go('menuiserie',this)"><span style="font-size:20px">🚪</span>Menuiserie</button>
+<button class="tab active" onclick="go('serrurerie',this)"><span style="font-size:18px">🔑</span>Serrurerie</button>
+<button class="tab" onclick="go('vitrerie',this)"><span style="font-size:18px">🪟</span>Vitrerie</button>
+<button class="tab" onclick="go('volet',this)"><span style="font-size:18px">🏠</span>Volet</button>
+<button class="tab" onclick="go('menuiserie',this)"><span style="font-size:18px">🚪</span>Menuiserie</button>
+<button class="tab" onclick="go('stock',this)"><span style="font-size:18px">🚐</span>Stock</button>
 </nav>
 <div class="modal" id="modal">
-<div class="modal-head"><h2 style="margin:0;font-size:18px">📋 Détail du devis</h2><button class="btn" style="margin:0" onclick="closeCart()">Fermer ✕</button></div>
+<div class="modal-head"><h2 style="margin:0;font-size:17px">📋 Détail du devis</h2><button class="btn" style="margin:0" onclick="closeCart()">Fermer ✕</button></div>
 <div class="modal-body" id="cart-items"></div>
 <div class="modal-foot"><span style="color:#8E8E93">Total client :</span><span class="total" id="modal-tot">0 €</span></div>
 </div>
 <script>
 const db={
 serrurerie:[
-{n:"Déplacement + 1h MO",p:80},
-{n:"Ouverture porte claquée",p:90},
-{n:"Ouverture porte fermée",p:130},
-{n:"Cylindre standard",p:110},
-{n:"Cylindre haute sécurité A2P",p:240},
-{n:"Serrure 3 points",p:320}
+{c:"Déplacements & Main d'œuvre",items:[{n:"Déplacement",p:55,h:1},{n:"Déplacement Hors CUB",p:75,h:1},{n:"Main d'œuvre (1h)",p:55,h:1},{n:"Main d'œuvre supp",p:55,h:1}]},
+{c:"Ouvertures de porte",items:[{n:"Ouverture porte claquée",p:120,h:1},{n:"Ouverture porte fermée",p:150,h:1},{n:"Ouverture porte sécurité",p:190,h:1}]},
+{c:"Cylindres Bricard Alpha",items:[{n:"Alpha 10/30 Varié",p:46.4},{n:"Alpha 10/30 Sur N°",p:54.4},{n:"Alpha 30/30 Varié",p:65},{n:"Alpha 30/30 Sur N°",p:81.2},{n:"Alpha 30/30 Bouton Varié",p:59.5},{n:"Alpha 30/30 Bouton Sur N°",p:91.5},{n:"Alpha 30/40 Varié",p:68.6},{n:"Alpha 30/40 Sur N°",p:92.6},{n:"Alpha 30/40 Bouton Varié",p:70.6},{n:"Alpha 30/40 Bouton Sur N°",p:101.2},{n:"Alpha 40/40 Varié",p:81.2},{n:"Alpha 40/40 Sur N°",p:105.2},{n:"Alpha 40/40 Bouton Varié",p:102.3},{n:"Alpha 40/40 Bouton Sur N°",p:109.8},{n:"Alpha 30/60 Varié",p:86.9},{n:"Alpha 30/60 Sur N°",p:105.9},{n:"Alpha 30/60 Bouton Varié",p:91.5},{n:"Alpha 30/60 Bouton Sur N°",p:107.2},{n:"Clé Alpha compl.",p:14.2},{n:"Clé Alpha réassort",p:60.3},{n:"Copie clé Alpha",p:7}]},
+{c:"Cylindres Bricard Serial S",items:[{n:"Serial S 10/30 Varié",p:81.4},{n:"Serial S 10/30 Sur N°",p:117.7},{n:"Serial S 30/30 Varié",p:106.5},{n:"Serial S 30/30 Sur N°",p:156.6},{n:"Serial S 30/30 Bouton Varié",p:123.4},{n:"Serial S 30/30 Bouton Sur N°",p:176.3},{n:"Serial S 30/40 Varié",p:150.3},{n:"Serial S 30/40 Sur N°",p:131.7},{n:"Serial S 30/40 Bouton Varié",p:139.1},{n:"Serial S 30/40 Bouton Sur N°",p:157.7},{n:"Serial S 40/40 Varié",p:171.9},{n:"Serial S 40/40 Sur N°",p:166.14},{n:"Serial S 40/40 Bouton Varié",p:157.1},{n:"Serial S 40/40 Bouton Sur N°",p:206.7},{n:"Serial S 30/60 Varié",p:216.6},{n:"Serial S 30/60 Sur N°",p:235.7},{n:"Serial S 30/60 Bouton Varié",p:251.1},{n:"Serial S 30/60 Bouton Sur N°",p:300.8},{n:"Clé Serial S compl.",p:42.7},{n:"Clé Serial S réassort",p:114.6},{n:"Copie clé Serial S",p:55}]},
+{c:"Cylindres Dual XP S2 & Chifral S2",items:[{n:"Dual XP 10/30 Varié",p:152.2},{n:"Dual XP 10/30 Sur N°",p:173.8},{n:"Dual XP 30/30 Varié",p:187.1},{n:"Dual XP 30/30 Sur N°",p:200.5},{n:"Dual XP 30/30 Bouton Varié",p:203.5},{n:"Dual XP 30/30 Bouton Sur N°",p:253.3},{n:"Dual XP 30/40 Varié",p:213.8},{n:"Dual XP 30/40 Sur N°",p:237.9},{n:"Dual XP 30/40 Bouton Varié",p:237.9},{n:"Dual XP 30/40 Bouton Sur N°",p:287.7},{n:"Dual XP 40/40 Varié",p:219.4},{n:"Dual XP 40/40 Sur N°",p:271.4},{n:"Dual XP 40/40 Bouton Varié",p:300.1},{n:"Dual XP 40/40 Bouton Sur N°",p:348.8},{n:"Dual XP 30/60 Varié",p:340.8},{n:"Dual XP 30/60 Sur N°",p:404.4},{n:"Dual XP 30/60 Bouton Varié",p:477.6},{n:"Dual XP 30/60 Bouton Sur N°",p:528.1},{n:"Clé Dual XP compl.",p:78},{n:"Clé Dual XP réassort",p:112.5},{n:"Copie clé Dual XP",p:60},{n:"Chifral S2 10/30 Varié",p:193.6},{n:"Chifral S2 10/30 Sur N°",p:263.6},{n:"Chifral S2 30/30 Varié",p:218.9},{n:"Chifral S2 30/30 Sur N°",p:238.1},{n:"Chifral S2 30/30 Bouton Varié",p:256.5},{n:"Chifral S2 30/30 Bouton Sur N°",p:298.7},{n:"Chifral S2 30/40 Varié",p:245.8},{n:"Chifral S2 30/40 Sur N°",p:256.9},{n:"Chifral S2 30/40 Bouton Varié",p:260.8},{n:"Chifral S2 30/40 Bouton Sur N°",p:325.8},{n:"Chifral S2 40/40 Varié",p:254.8},{n:"Chifral S2 40/40 Sur N°",p:317.5},{n:"Chifral S2 40/40 Bouton Varié",p:343.2},{n:"Chifral S2 40/40 Bouton Sur N°",p:406.7},{n:"Chifral S2 30/60 Varié",p:391.6},{n:"Chifral S2 30/60 Sur N°",p:469.1},{n:"Chifral S2 30/60 Bouton Varié",p:549.6},{n:"Chifral S2 30/60 Bouton Sur N°",p:611.7},{n:"Supersûreté Jeu 1/2 Varié",p:560},{n:"Supersûreté Jeu 1/2 Sur N°",p:590},{n:"Chifral Rond RBD Varié",p:535},{n:"Chifral Rond RBD Sur N°",p:595},{n:"Chifral Rond RFT Fichet Varié",p:440},{n:"Chifral Rond RFT Fichet Sur N°",p:395}]},
+{c:"Abus, Kaba, Gâches & Verrous",items:[{n:"Abus D66N 30/30",p:78},{n:"Abus D66N 30/40",p:96},{n:"Abus D66N 40/40",p:116},{n:"Abus D66N 30/60",p:141},{n:"Abus Bravus 1000 30/30",p:150},{n:"Abus Bravus 1000 30/40",p:165},{n:"Abus Bravus 1000 40/40",p:170},{n:"Abus Bravus 1000 30/60",p:185},{n:"Kaba Cavith Jeu 1/2",p:325},{n:"Clé Kaba réassort",p:63},{n:"Clé Bloctout réassort",p:138},{n:"Gâche élec. à mortaiser",p:210},{n:"Gâche élec. en applique",p:250},{n:"Verrou Alpha bouton",p:75},{n:"Verrou Alpha double entrée",p:80},{n:"Verrou Serial bouton",p:337},{n:"Verrou Serial double entrée",p:477}]},
+{c:"Serrures Bricard, Picard, Ferco, Vachette",items:[{n:"Bricard 450 1pt applique",p:178.5},{n:"Bricard 350 1pt applique",p:161.3},{n:"Bricard 1pt mortaiser Axe 40",p:56.2},{n:"Bricard 1pt mortaiser Axe 45",p:48.7},{n:"Bricard 1pt mortaiser Axe 50",p:53.5},{n:"Bricard 8150 3pts mortaiser",p:190},{n:"Bricard 8161 3pts A2P*",p:290},{n:"Bricard 8162 3pts A2P**",p:356},{n:"Picard Présence 2 Vigie app.",p:980},{n:"Picard Présence 2 Vigie déc.",p:1040},{n:"Picard Présence 2 VTX app.",p:1025},{n:"Picard Présence 2 VTX déc.",p:1085},{n:"Picard Étroite Vigie app.",p:695},{n:"Picard Étroite Vigie déc.",p:755},{n:"Picard Étroite VTX app.",p:725},{n:"Picard Étroite VTX déc.",p:785},{n:"Mécanisme Vigie Mobile",p:640},{n:"Mécanisme VTX Rond",p:680},{n:"Ferco Decena Axe 40/50",p:230},{n:"Ferco Fercomatic Axe 40/50",p:280},{n:"Ferco Trimatic Axe 40/50",p:305},{n:"Vachette 20500 Axe 40/50",p:343},{n:"Vachette 20500 A2P*",p:388},{n:"Vachette 5000 3pts A2P*",p:356}]}
+],
+vitrerie:[
+{c:"Forfaits Vitrage",items:[{n:"Déplacement métré",p:55},{n:"Déplacement vitrage <2m²",p:55},{n:"Déplacement vitrage >2m²",p:90},{n:"Mise en sécurité vitrage",p:110},{n:"Mise en déchetterie",p:15},{n:"Forfait gabarit",p:170}]},
+{c:"Simples & Doubles Vitrages (m²)",items:[{n:"Simple 4mm",p:105,m2:1},{n:"Simple 5mm",p:128,m2:1},{n:"Simple 6mm",p:150,m2:1},{n:"Simple 8mm",p:154,m2:1},{n:"Simple 10mm",p:210,m2:1},{n:"Simple 33.2",p:198,m2:1},{n:"Simple 44.2",p:238,m2:1},{n:"Simple 55.2",p:385,m2:1},{n:"Simple SP10",p:410,m2:1},{n:"Double 4mm (face)",p:74,m2:1},{n:"Double 5mm (face)",p:97,m2:1},{n:"Double 6mm (face)",p:120,m2:1},{n:"Double 8mm (face)",p:145,m2:1},{n:"Double 10mm (face)",p:165,m2:1},{n:"Double 33.2 (face)",p:208,m2:1},{n:"Double 44.2 (face)",p:228,m2:1},{n:"Double 55.2 (face)",p:300,m2:1},{n:"Double SP10 (face)",p:410,m2:1}]},
+{c:"Plus-Values & Portes Securit",items:[{n:"PV Gaz Argon (m²)",p:19,m2:1},{n:"PV Protection FE (m²)",p:26,m2:1},{n:"PV Joint poli (m²)",p:45,m2:1},{n:"PV Plaque bois 6mm (m²)",p:55,m2:1},{n:"PV Film sécurité (m²)",p:40,m2:1},{n:"Porte Securit 2034x827",p:680},{n:"Porte Securit 2034x927",p:603}]}
 ],
 volet:[
-{n:"Déblocage volet roulant",p:95},
-{n:"Remplacement sangle/treuil",p:120},
-{n:"Moteur filaire",p:280},
-{n:"Moteur radio (Somfy/Bubendorff)",p:360},
-{n:"Tablier complet PVC/Alu",p:410}
+{c:"Forfaits & Tabliers (m²)",items:[{n:"Pose manuel <2m²",p:265},{n:"Pose manuel >2m²",p:280},{n:"Pose élec <2m²",p:335},{n:"Pose élec >2m²",p:365},{n:"Déchetterie",p:15},{n:"Tablier Alu 44 (m²)",p:143,m2:1},{n:"Tablier Alu 55 (m²)",p:190,m2:1},{n:"Tablier PVC 44 (m²)",p:105,m2:1},{n:"Tablier PVC 55 (m²)",p:110,m2:1}]},
+{c:"Accessoires & Moteurs",items:[{n:"Manivelle",p:46},{n:"Télécommande",p:65},{n:"Treuil",p:75},{n:"Verrou Autoclick",p:30},{n:"Enrouleur sangle",p:75},{n:"Support/adaptation",p:33},{n:"Sortie caisson",p:36},{n:"Genouillère/Cardan",p:25},{n:"Octo ZF64",p:14},{n:"Becker Filaire 10Nm",p:185},{n:"Becker Filaire 20Nm",p:255},{n:"Becker Filaire 30Nm",p:300},{n:"Becker Radio 10Nm",p:390},{n:"Becker Radio 20Nm",p:415},{n:"Becker Radio 30Nm",p:343},{n:"Somfy Filaire 10Nm",p:195},{n:"Somfy Filaire 20Nm",p:285},{n:"Somfy Filaire 30Nm",p:325},{n:"Somfy Radio 10Nm",p:339},{n:"Somfy Radio 20Nm",p:350.84},{n:"Somfy Radio 30Nm",p:375},{n:"Simu Filaire 10Nm",p:215},{n:"Simu Filaire 25Nm",p:305},{n:"Simu Radio 10Nm",p:240},{n:"Simu Radio 25Nm",p:465},{n:"Simu Radio 50Nm",p:485},{n:"Bubendorff Radio 10/25Nm",p:321}]}
 ],
 menuiserie:[
-{n:"Réglage porte / fenêtre",p:75},
-{n:"Remplacement crémone",p:140},
-{n:"Poignée + carré",p:65},
-{n:"Changement vitrage",p:220},
-{n:"Pose porte blindée",p:1200}
+{c:"Menuiserie & Portes Blindées",items:[{n:"Pose bloc-porte",p:270},{n:"Porte-fenêtre coulissante",p:380},{n:"Porte-fenêtre 1 battant",p:275},{n:"PV par battant",p:90},{n:"Porte garage coul./pliante",p:590},{n:"Forfait peinture",p:165},{n:"Déchetterie & nettoyage",p:180},{n:"Mise en sécurité porte",p:110},{n:"Diamant 10 Appt (TTC)",p:3500,ttc:1},{n:"Diamant Sérénité Maison (TTC)",p:6000,ttc:1}]}
 ]
 };
-let cur='serrurerie',m=15,cart=[];
-document.getElementById('m-in').oninput=e=>{m=+e.target.value;document.getElementById('m-txt').innerText='+'+m+' %';show();upd()};
-const calc=p=>Math.ceil(p*(1+m/100));
-function go(t,b){
-cur=t;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');
-document.getElementById('title').innerText={serrurerie:'🔑 Serrurerie',volet:'🪟 Volet Roulant',menuiserie:'🚪 Menuiserie'}[t];
-show();
-}
-function show(){
-document.getElementById('list').innerHTML=db[cur].map((i,idx)=>`<div class="card"><div><div class="name">${i.n}</div><div class="base">Base : ${i.p} €</div></div><div><div class="price">${calc(i.p)} €</div><button class="btn" onclick="add('${cur}',${idx})">+ Ajouter</button></div></div>`).join('');
-}
-function add(cat,idx){cart.push(db[cat][idx]);upd();}
+const defaultStock=[{n:"Bricard Alpha (x2)",q:2},{n:"Bricard Serial S (x2)",q:2},{n:"Dual XP S2 (x2)",q:2},{n:"Chifral RFT Fichet (x2)",q:2},{n:"Abus D66N (x2)",q:2},{n:"Abus Bravus 1000 (2 boîtes)",q:1},{n:"Cyl. BAL Ronis",q:1},{n:"Cyl. BAL Renz",q:1},{n:"Pass PTT",q:1},{n:"Verrou double entrée",q:1},{n:"Verrou bouton",q:2},{n:"Serrure 1pt 40/45/50",q:2},{n:"Serrure 3pts 8150/8161",q:1},{n:"Ferco Decena 40/50",q:1},{n:"Gâche élec mortaiser",q:1},{n:"Poignée Osmose Beq+Beq",q:2},{n:"Poignée Osmose Beq+Ail",q:1},{n:"Poignée Osmose Blindée",q:1},{n:"Poignée Quebec Beq+Beq",q:2},{n:"Poignée Quebec Beq+Ail",q:1},{n:"[Volet] Manivelle",q:1},{n:"[Volet] Autoclick",q:1},{n:"[Volet] Treuil",q:1},{n:"[Volet] Sortie caisson",q:1}];
+let stock=JSON.parse(localStorage.getItem('abeille_stock'))||defaultStock,cur='serrurerie',m=15,tva=1,hr=1,surf=1,cart=[];
+document.getElementById('m-in').oninput=e=>{m=+e.target.value;document.getElementById('m-txt').innerText='Marge +'+m+' %';show();upd()};
+function setTva(v,id){tva=v;document.querySelectorAll('[id^=tva-]').forEach(b=>b.classList.remove('on'));document.getElementById('tva-'+id).classList.add('on');show();upd();}
+function setHr(v,id){hr=v;document.querySelectorAll('[id^=hr-]').forEach(b=>b.classList.remove('on'));document.getElementById('hr-'+id).classList.add('on');show();upd();}
+function calc(i){let p=i.p*(i.h?hr:1)*(i.m2?surf:1)*(1+m/100);if(!i.ttc)p*=tva;return Math.ceil(p);}
+function go(t,b){cur=t;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('title').innerText={serrurerie:'🔑 Serrurerie',vitrerie:'🪟 Vitrerie',volet:'🏠 Volet Roulant',menuiserie:'🚪 Menuiserie',stock:'🚐 Stock Véhicule'}[t];show();}
+function updSurf(){const L=parseFloat(document.getElementById('sL').value)||0,l=parseFloat(document.getElementById('sl').value)||0;let s=L*l;if(cur==='vitrerie'&&s>0&&s<0.5)s=0.5;surf=s>0?s:1;document.getElementById('s-res').innerText=s>0?`Surface : ${surf.toFixed(2)} m²`:'Entrez L × l';if(cur==='volet'&&s>0)document.getElementById('mot-res').innerText=`Moteur: Alu/PVC44=${(s*3.2).toFixed(1)}Nm | PVC55=${(s*3.6).toFixed(1)}Nm | Alu55=${(s*6).toFixed(1)}Nm`;show(true);}
+function show(k){const box=document.getElementById('list'),q=document.getElementById('q').value.toLowerCase();if(cur==='stock'){box.innerHTML=`<div class="calc-box"><div class="name" style="color:#FF9F0A">⚠️ EPI Obligatoires</div><div class="base">Chaussures sécu, gants, lunettes, T-shirt manches longues, casque, masque, trousse secours.</div></div>`+stock.filter(s=>s.n.toLowerCase().includes(q)).map((s,idx)=>`<div class="card"><div class="name">${s.n}</div><div style="display:flex;align-items:center;gap:8px"><button class="qty-btn" onclick="chgStock(${idx},-1)">-</button><span style="font-weight:700;color:${s.q===0?'#FF453A':'#30D158'}">${s.q}</span><button class="qty-btn" onclick="chgStock(${idx},1)">+</button></div></div>`).join('');return;}let h='';if(!k&&(cur==='vitrerie'||cur==='volet'))h+=`<div class="calc-box"><div class="name">📐 Surface (m²) ${cur==='volet'?'& Moteur':''}</div><div class="calc-row"><input class="calc-in" id="sL" type="number" step="0.01" placeholder="Longueur (m)" oninput="updSurf()"><input class="calc-in" id="sl" type="number" step="0.01" placeholder="Largeur (m)" oninput="updSurf()"></div><div class="base" id="s-res" style="margin-top:6px;color:#0A84FF">Surface : ${surf.toFixed(2)} m²</div>${cur==='volet'?'<div class="base" id="mot-res" style="margin-top:3px"></div>':''}</div>`;db[cur].forEach((g,gI)=>{const f=g.items.map((it,iI)=>({...it,iI})).filter(it=>it.n.toLowerCase().includes(q)||g.c.toLowerCase().includes(q));if(f.length){h+=`<div class="cat-h">${g.c}</div>`+f.map(it=>`<div class="card"><div><div class="name">${it.n}${it.m2?` (${surf.toFixed(2)}m²)`:''}</div><div class="base">Base: ${it.p}€ ${it.ttc?'TTC':'HT'}</div></div><div><div class="price">${calc(it)} €</div><button class="btn" onclick="add('${cur}',${gI},${it.iI})">+ Ajouter</button></div></div>`).join('');}});if(k){box.querySelectorAll('.cat-h,.card').forEach(e=>e.remove());box.insertAdjacentHTML('beforeend',h);}else box.innerHTML=h;}
+function chgStock(i,d){stock[i].q=Math.max(0,stock[i].q+d);localStorage.setItem('abeille_stock',JSON.stringify(stock));show();}
+function add(c,g,i){cart.push({...db[c][g].items[i],sSnap:surf,hrSnap:hr,tvaSnap:tva});upd();}
 function del(i){cart.splice(i,1);upd();renderCart();}
 function openCart(){document.getElementById('modal').style.display='flex';renderCart();}
 function closeCart(){document.getElementById('modal').style.display='none';}
-function renderCart(){
-const box=document.getElementById('cart-items');
-if(!cart.length){box.innerHTML='<p style="color:#8E8E93;text-align:center;margin-top:40px">Aucune prestation sélectionnée</p>';return;}
-box.innerHTML=cart.map((i,idx)=>`<div class="card"><div><div class="name">${i.n}</div><div class="base">${calc(i.p)} € (base ${i.p} €)</div></div><button class="del" onclick="del(${idx})">🗑️</button></div>`).join('');
-}
-function upd(){
-const t=cart.reduce((a,b)=>a+calc(b.p),0)+' €';
-document.getElementById('cnt').innerText=cart.length+' prestation(s) (voir détail ▸)';
-document.getElementById('tot').innerText=t;
-document.getElementById('modal-tot').innerText=t;
-}
+function calcC(i){let p=i.p*(i.h?i.hrSnap:1)*(i.m2?i.sSnap:1)*(1+m/100);if(!i.ttc)p*=i.tvaSnap;return Math.ceil(p);}
+function renderCart(){const b=document.getElementById('cart-items');if(!cart.length){b.innerHTML='<p style="color:#8E8E93;text-align:center;margin-top:40px">Aucune prestation</p>';return;}b.innerHTML=cart.map((i,idx)=>`<div class="card"><div><div class="name">${i.n}${i.m2?` (${i.sSnap.toFixed(2)}m²)`:''}</div><div class="base">${calcC(i)} € (base ${i.p}€)</div></div><button class="del" onclick="del(${idx})">🗑️</button></div>`).join('');}
+function upd(){const t=cart.reduce((a,b)=>a+calcC(b),0)+' €';document.getElementById('cnt').innerText=cart.length+' prestation(s) (détail ▸)';document.getElementById('tot').innerText=t;document.getElementById('modal-tot').innerText=t;}
 show();
 </script>
 </body>
